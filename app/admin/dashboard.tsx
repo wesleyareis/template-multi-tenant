@@ -89,7 +89,7 @@ function TenantGrid({
             <div className="flex items-center justify-between">
               <div className="text-4xl">{tenant.emoji}</div>
               <div className="text-sm text-gray-500">
-                Created: {new Date(tenant.createdAt).toLocaleDateString()}
+                Created: {formatDate(tenant.createdAt)}
               </div>
             </div>
             <div className="mt-4">
@@ -107,6 +107,12 @@ function TenantGrid({
       ))}
     </div>
   );
+}
+
+function formatDate(date: number | string) {
+  const d = new Date(date);
+  // Formato fixo: dd/MM/yyyy
+  return `${d.getDate().toString().padStart(2, '0')}/${(d.getMonth()+1).toString().padStart(2, '0')}/${d.getFullYear()}`;
 }
 
 export function AdminDashboard({ tenants }: { tenants: Tenant[] }) {
